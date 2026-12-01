@@ -270,6 +270,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .band li{flex:none;width:min(86vw,62vw + 80px,980px);scroll-snap-align:center}
 .band img{width:100%;aspect-ratio:3/2;object-fit:cover;transform:rotateY(calc(var(--k,0) * -9deg)) scale(calc(1 - max(var(--k,0),var(--k,0) * -1) * .06));transform-origin:center;will-change:transform}
 
+/* Club-Bilder als Durchflug: beim Scrollen fliegt man durch einen Gang aus Bildern (nur mit Bewegung, Höhe setzt site.js) */
+.flug-weiter,.flug-text{display:none}
+.club.flug{padding-block:0}
+.flug .club-buehne{position:sticky;top:0;height:100svh;min-height:520px;overflow:clip;perspective:1100px}
+.flug .club-kopf{position:absolute;z-index:3;top:calc(var(--kopf) + 14px);left:0;right:0;align-items:center}
+.flug h2{font-size:clamp(2rem,4vw,3.2rem);text-shadow:0 2px 24px #000}
+.flug .band-knoepfe{display:none}
+.flug .flug-weiter{display:inline-block;text-shadow:0 1px 14px #000}
+.flug .band{position:absolute;inset:0;display:block;margin:0;padding:0;overflow:visible;scroll-snap-type:none;perspective:none;transform-style:preserve-3d}
+.flug .band li{position:absolute;left:50%;top:52%;width:min(70vw,(100svh - 300px) * 1.5,1000px);opacity:var(--o,0);will-change:transform,opacity;
+  transform:translate(-50%,-50%) translate3d(var(--x,0),var(--y,0),var(--z,0)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg))}
+.flug .band img{transform:none;will-change:auto}
+.flug .flug-text{display:block;position:absolute;z-index:3;left:20px;right:20px;bottom:26px;text-align:center;font-size:.9375rem;color:var(--creme);text-shadow:0 1px 14px #000,0 0 30px #000;font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .flug .band li{width:88vw}
+  .flug .band img{aspect-ratio:4/5}
+  .flug .flug-text{bottom:86px}
+}
+
 /* Fuß */
 .fuss{border-top:1px solid var(--linie);padding-block:clamp(60px,8vw,110px) 110px;background:var(--tinte)}
 .fuss-raster{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:36px}

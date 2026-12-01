@@ -320,30 +320,57 @@
 
   /* Bilderband */
   var band = $('#band'), bilder = $$('img', band);
-  function schritt(r) {
+  function bandSchritt(r) {
     var w = band.firstElementChild.getBoundingClientRect().width + 20;
     band.scrollBy({ left: r * w, behavior: ruhig ? 'auto' : 'smooth' });
   }
-  $('#band-zurueck').addEventListener('click', function () { schritt(-1); });
-  $('#band-vor').addEventListener('click', function () { schritt(1); });
+  $('#band-zurueck').addEventListener('click', function () { bandSchritt(-1); });
+  $('#band-vor').addEventListener('click', function () { bandSchritt(1); });
   band.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); schritt(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); schritt(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); bandSchritt(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); bandSchritt(-1); }
   });
+  /* Durchflug: die Bilder hängen links und rechts an einem Gang in die Tiefe, Scrollen bewegt die Kamera hindurch */
   if (!ruhig) {
-    var bandLaeuft = false;
-    var neige = function () {
-      bandLaeuft = false;
-      var mitte = window.innerWidth / 2;
-      bilder.forEach(function (b) {
-        var r = b.parentNode.getBoundingClientRect();
-        var k = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mitte) / window.innerWidth));
-        b.style.setProperty('--k', k.toFixed(3));
+    var klub = $('#club'), eintraege = $$('li', band), flugText = $('#flug-text'), flugSchritt = 0, flugLaeuft = false, flugNah = -1;
+    klub.classList.add('flug');
+    band.removeAttribute('tabindex');
+    var flieg = function () {
+      flugLaeuft = false;
+      var n = eintraege.length, f = Math.max(0, Math.min(n - 1, -klub.getBoundingClientRect().top / flugSchritt));
+      var seite = window.innerWidth * (window.innerWidth < 700 ? 0.4 : 0.36);
+      eintraege.forEach(function (li, i) {
+        var d = f - i, wand = i % 2 ? 1 : -1;
+        var o = d < -5 ? 0 : d < -4 ? d + 5 : d > 0.45 ? 0 : d > 0.1 ? 1 - (d - 0.1) / 0.35 : 1;
+        li.style.visibility = o > 0 ? 'visible' : 'hidden';
+        if (o <= 0) return;
+        /* fern hängt das Bild schräg an der Wand des Gangs, kurz vor der Kamera dreht es sich nach vorn */
+        var k = Math.max(0, Math.min(1, -d)), weg = k * k * (3 - 2 * k);
+        li.style.setProperty('--o', o.toFixed(3));
+        li.style.setProperty('--x', (wand * seite * weg).toFixed(1) + 'px');
+        li.style.setProperty('--y', (wand * -18 * weg).toFixed(1) + 'px');
+        li.style.setProperty('--z', (d * 700).toFixed(1) + 'px');
+        li.style.setProperty('--ry', (-wand * 56 * weg).toFixed(2) + 'deg');
+        li.style.setProperty('--rz', (wand * 3 * weg).toFixed(2) + 'deg');
       });
+      var nah = Math.round(f);
+      if (nah !== flugNah) { flugNah = nah; flugText.textContent = (nah + 1) + ' von ' + n + ': ' + bilder[nah].alt; }
     };
-    band.addEventListener('scroll', function () { if (!bandLaeuft) { bandLaeuft = true; requestAnimationFrame(neige); } }, { passive: true });
-    window.addEventListener('resize', neige);
-    neige();
+    var messeFlug = function () {
+      flugSchritt = window.innerHeight * 0.5;
+      klub.style.height = Math.round(window.innerHeight * 1.3 + (eintraege.length - 1) * flugSchritt) + 'px';
+      flieg();
+    };
+    messeFlug();
+    window.addEventListener('scroll', function () { if (!flugLaeuft) { flugLaeuft = true; requestAnimationFrame(flieg); } }, { passive: true });
+    window.addEventListener('resize', messeFlug);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return;
+        bilder.forEach(function (b) { b.loading = 'eager'; });
+        o.disconnect();
+      }, { rootMargin: '900px' }).observe(klub);
+    } else bilder.forEach(function (b) { b.loading = 'eager'; });
   }
 
   /* Scroll: Kopfzeile, Hero-Fortschritt, Knopf am Handy */
