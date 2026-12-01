@@ -1,0 +1,245 @@
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Kopfzeile und Menü */
+  var kopf = $('#kopf'), burger = $('.burger'), menue = $('#menue');
+  function menueZu() {
+    menue.classList.remove('offen');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Menü öffnen');
+    document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', function () {
+    var auf = burger.getAttribute('aria-expanded') !== 'true';
+    if (!auf) return menueZu();
+    menue.classList.add('offen');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Menü schließen');
+    document.body.style.overflow = 'hidden';
+  });
+  menue.addEventListener('click', function (e) { if (e.target.closest('a')) menueZu(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { menueZu(); burger.focus(); }
+  });
+
+  /* Öffnungszeiten: Donnerstag, Freitag, Samstag 23:00 – 05:00 Uhr (Zeit in Mannheim) */
+  var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MOTTO = { 4: 'We love Mannheim', 5: 'Thank God it’s Friday', 6: 'Saturday – A Legend' };
+  var jetzt = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+  var d = jetzt.getDay(), h = jetzt.getHours();
+  var abendLaeuft = d >= 4 && h >= 23;
+  var nachMitternacht = (d === 5 || d === 6 || d === 0) && h < 5;
+  var start = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+  if (nachMitternacht) start.setDate(start.getDate() - 1);
+  while (start.getDay() < 4) start.setDate(start.getDate() + 1);
+
+  var status = $('#status');
+  var naechster = start.getDay();
+  var heuteAbend = !nachMitternacht && naechster === d;
+  if (abendLaeuft || nachMitternacht) {
+    status.textContent = 'Jetzt geöffnet bis 05:00 Uhr';
+    status.classList.add('offen');
+  } else if (heuteAbend) {
+    status.textContent = 'Heute ab 23:00 Uhr geöffnet';
+  } else {
+    status.textContent = 'Nächster Abend: ' + TAGE[naechster] + ', 23:00 Uhr';
+  }
+  var zeile = $('.abend[data-tag="' + naechster + '"]');
+  if (zeile) {
+    zeile.classList.add('heute');
+    zeile.setAttribute('data-marke', abendLaeuft || nachMitternacht ? 'Läuft gerade' : heuteAbend ? 'Heute' : 'Nächster Abend');
+  }
+
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+  var abendWahl = $('#f-abend'), lauf = new Date(start);
+  for (var i = 0; i < 9; lauf.setDate(lauf.getDate() + 1)) {
+    if (lauf.getDay() < 4) continue;
+    var o = document.createElement('option');
+    o.textContent = TAGE[lauf.getDay()] + ', ' + zwei(lauf.getDate()) + '.' + zwei(lauf.getMonth() + 1) + '.' + lauf.getFullYear() + ' · ' + MOTTO[lauf.getDay()];
+    o.value = TAGE[lauf.getDay()] + ', ' + zwei(lauf.getDate()) + '.' + zwei(lauf.getMonth() + 1) + '.' + lauf.getFullYear();
+    abendWahl.appendChild(o);
+    i++;
+  }
+
+  /* Lageplan: Koordinaten aus dem Lageplan der bisherigen Seite (800 × 900) */
+  var TISCHE = [
+    ['Am DJ-Pult', 1, 163, 12, 40], ['Am DJ-Pult', 2, 252, 12, 40], ['Am DJ-Pult', 3, 563, 12, 40],
+    ['DJ Lounge', 1, 707, 139, 54], ['DJ Lounge', 2, 707, 220, 54],
+    ['VIP Lounge', 1, 33, 551, 54], ['VIP Lounge', 2, 110, 636, 54],
+    ['Club Lounge', 1, 706, 518, 54], ['Club Lounge', 2, 705, 613, 54], ['Club Lounge', 3, 610, 636, 54],
+    ['An der Bar', 1, 565, 840, 40], ['An der Bar', 2, 649, 840, 40], ['An der Bar', 3, 732, 840, 40]
+  ];
+  var plan = $('#plan'), boden = $('#plan-boden'), tische = $('#tische'), tischWahl = $('#f-tisch');
+  var ticketTisch = $('#ticket-tisch'), ticketAbend = $('#ticket-abend'), hinweis = $('#plan-hinweis');
+
+  TISCHE.forEach(function (t) {
+    var name = t[0] + ', Tisch ' + t[1];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tisch';
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', name);
+    b.dataset.name = name;
+    b.style.left = t[2] / 8 + '%';
+    b.style.top = t[3] / 9 + '%';
+    b.style.width = t[4] / 8 + '%';
+    b.innerHTML = '<span class="links"></span><span class="rechts"></span><span class="vorn"></span><span class="deckel">' + t[1] + '</span>';
+    tische.appendChild(b);
+    var o = document.createElement('option');
+    o.value = o.textContent = name;
+    tischWahl.appendChild(o);
+  });
+
+  function waehle(name) {
+    $$('.tisch', tische).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.name === name)); });
+    tischWahl.value = name;
+    ticketTisch.textContent = name || 'Noch kein Tisch gewählt';
+    hinweis.textContent = name ? 'Ausgewählt: ' + name + '.' : 'Tisch anklicken, um ihn auszuwählen.';
+  }
+  function zeigeAbend() { ticketAbend.textContent = abendWahl.value + ', ab 23:00 Uhr'; }
+  var gezogen = false;
+  tische.addEventListener('click', function (e) {
+    var b = e.target.closest('.tisch');
+    if (!b || gezogen) return;
+    waehle(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.name);
+  });
+  tischWahl.addEventListener('change', function () { waehle(tischWahl.value); });
+  abendWahl.addEventListener('change', zeigeAbend);
+  zeigeAbend();
+
+  var ansicht = $('#plan-ansicht');
+  function setze3d(an) {
+    plan.classList.toggle('ist-3d', an);
+    ansicht.setAttribute('aria-pressed', String(an));
+  }
+  ansicht.addEventListener('click', function () { setze3d(!plan.classList.contains('ist-3d')); });
+  if (!ruhig && 'IntersectionObserver' in window) {
+    var planSicht = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { setze3d(true); planSicht.disconnect(); }
+    }, { threshold: 0.45 });
+    planSicht.observe(plan);
+  }
+
+  /* Plan mit Maus oder Finger drehen */
+  var zug = null, rz = -32;
+  plan.addEventListener('pointerdown', function (e) {
+    if (!plan.classList.contains('ist-3d')) return;
+    zug = { x: e.clientX, y: e.clientY, rz: rz, aktiv: false };
+    gezogen = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!zug) return;
+    var dx = e.clientX - zug.x, dy = e.clientY - zug.y;
+    if (!zug.aktiv) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      zug.aktiv = true; gezogen = true; plan.classList.add('zieht');
+    }
+    rz = Math.max(-75, Math.min(75, zug.rz + dx * 0.35));
+    boden.style.setProperty('--rz', rz + 'deg');
+  });
+  function zugEnde() {
+    if (!zug) return;
+    zug = null; plan.classList.remove('zieht');
+    setTimeout(function () { gezogen = false; }, 0);
+  }
+  window.addEventListener('pointerup', zugEnde);
+  window.addEventListener('pointercancel', zugEnde);
+
+  /* Anfrage */
+  var form = $('#anfrage'), formStatus = $('#form-status');
+  function pruefe(feld) {
+    var ok = feld.value.trim() !== '' && feld.checkValidity();
+    feld.setAttribute('aria-invalid', String(!ok));
+    $('#' + feld.id + '-fehler').hidden = ok;
+    return ok;
+  }
+  ['f-name', 'f-mail', 'f-tel'].forEach(function (id) {
+    $('#' + id).addEventListener('blur', function () { if (this.hasAttribute('aria-invalid')) pruefe(this); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var felder = [$('#f-name'), $('#f-mail'), $('#f-tel')];
+    var falsch = felder.filter(function (f) { return !pruefe(f); });
+    if (falsch.length) {
+      formStatus.textContent = 'Bitte füllen Sie die markierten Felder aus.';
+      falsch[0].focus();
+      return;
+    }
+    var z = [
+      'Abend: ' + abendWahl.value,
+      'Tisch oder Lounge: ' + (tischWahl.value || 'ohne Wunsch'),
+      'Personen: ' + ($('#f-personen').value || 'keine Angabe'),
+      '',
+      'Name: ' + $('#f-name').value.trim(),
+      'E-Mail: ' + $('#f-mail').value.trim(),
+      'Telefon: ' + $('#f-tel').value.trim(),
+      '',
+      $('#f-nachricht').value.trim()
+    ];
+    window.location.href = 'mailto:info@tiffany-mannheim.de?subject=' +
+      encodeURIComponent('Reservierungsanfrage ' + abendWahl.value) + '&body=' + encodeURIComponent(z.join('\n'));
+    formStatus.textContent = 'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte dort absenden.';
+  });
+
+  /* Getränkekarte folgt dem Zeiger */
+  var karte = $('#karte3d');
+  if (!ruhig && window.matchMedia('(hover: hover)').matches) {
+    var blatt = $('.karte3d-blatt', karte);
+    karte.addEventListener('pointermove', function (e) {
+      var r = karte.getBoundingClientRect();
+      blatt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 34 + 'deg');
+      blatt.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 22 + 'deg');
+    });
+    karte.addEventListener('pointerleave', function () {
+      blatt.style.removeProperty('--ry'); blatt.style.removeProperty('--rx');
+    });
+  }
+
+  /* Bilderband */
+  var band = $('#band'), bilder = $$('img', band);
+  function schritt(r) {
+    var w = band.firstElementChild.getBoundingClientRect().width + 20;
+    band.scrollBy({ left: r * w, behavior: ruhig ? 'auto' : 'smooth' });
+  }
+  $('#band-zurueck').addEventListener('click', function () { schritt(-1); });
+  $('#band-vor').addEventListener('click', function () { schritt(1); });
+  band.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); schritt(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); schritt(-1); }
+  });
+  if (!ruhig) {
+    var bandLaeuft = false;
+    var neige = function () {
+      bandLaeuft = false;
+      var mitte = window.innerWidth / 2;
+      bilder.forEach(function (b) {
+        var r = b.parentNode.getBoundingClientRect();
+        var k = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mitte) / window.innerWidth));
+        b.style.setProperty('--k', k.toFixed(3));
+      });
+    };
+    band.addEventListener('scroll', function () { if (!bandLaeuft) { bandLaeuft = true; requestAnimationFrame(neige); } }, { passive: true });
+    window.addEventListener('resize', neige);
+    neige();
+  }
+
+  /* Scroll: Kopfzeile, Hero-Fortschritt, Knopf am Handy */
+  var hero = $('#start'), res = $('#reservierung'), cta = $('.mobil-cta'), laeuft = false;
+  function beimScrollen() {
+    laeuft = false;
+    var y = window.scrollY, vh = window.innerHeight;
+    kopf.classList.toggle('fest', y > 30);
+    var weg = hero.offsetHeight - vh;
+    hero.style.setProperty('--p', weg > 0 ? Math.max(0, Math.min(1, (y - hero.offsetTop) / weg)).toFixed(4) : '1');
+    var r = res.getBoundingClientRect();
+    cta.classList.toggle('sichtbar', y > hero.offsetTop + hero.offsetHeight - vh * 0.5 && (r.bottom < 0 || r.top > vh));
+  }
+  window.addEventListener('scroll', function () { if (!laeuft) { laeuft = true; requestAnimationFrame(beimScrollen); } }, { passive: true });
+  window.addEventListener('resize', beimScrollen);
+  beimScrollen();
+
+  $('#jahr').textContent = jetzt.getFullYear();
+})();

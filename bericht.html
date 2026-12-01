@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfbericht tiffany-mannheim.de | Y Ventures</title>
+<meta name="description" content="Prüfung der Website tiffany-mannheim.de vom 1. Dezember 2026: 13 Befunde, Messwerte und ein Gestaltungsentwurf im Vergleich.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040d">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.b-kopf{padding:clamp(48px,8vw,110px) 0 clamp(30px,5vw,60px)}
+.b-kopf h1{font:500 clamp(2.4rem,6.4vw,5.2rem)/1 var(--serif);letter-spacing:-.025em;max-width:16ch;text-wrap:balance}
+.b-kopf p{margin-top:22px;max-width:60ch;color:var(--rauch);font-size:1.125rem}
+.b-nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.b-teil{padding-block:clamp(40px,6vw,84px);border-top:1px solid var(--linie)}
+.b-teil h2{font-size:clamp(1.9rem,4vw,3.2rem)}
+.b-teil>p{margin-top:16px;max-width:66ch;color:#d9cfe3}
+.werte{width:100%;margin-top:34px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.werte th,.werte td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--linie);vertical-align:baseline}
+.werte thead th{font-size:.875rem;font-weight:500;color:var(--rauch)}
+.werte tbody th{font-weight:500}
+.werte td{font:500 clamp(1.3rem,2.6vw,2rem)/1.1 var(--serif)}
+.werte td:last-child{color:var(--gold-hell)}
+.werte small{display:block;font:400 .8125rem/1.4 var(--sans);color:var(--rauch);margin-top:4px}
+.tabelle-rahmen{overflow-x:auto}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,30px);margin-top:34px}
+.vergleich figure{margin:0}
+.vergleich img{width:100%;box-shadow:0 0 0 1px var(--linie)}
+.vergleich figcaption,.einzel figcaption{margin-top:10px;font-size:.875rem;color:var(--rauch)}
+.vergleich.mobil{max-width:640px}
+.einzel{margin-top:30px}
+.einzel img{width:100%;box-shadow:0 0 0 1px var(--linie)}
+.befunde{margin-top:34px;counter-reset:b}
+.befunde li{counter-increment:b;display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--linie)}
+.befunde li::before{content:counter(b);font:500 2rem/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold)}
+.befunde h3{font:500 1.35rem/1.25 var(--serif);grid-column:2}
+.befunde p{grid-column:2;max-width:68ch;color:#d9cfe3}
+.befunde p+p{margin-top:8px}
+.befunde .loesung{color:var(--gold-hell)}
+.befunde img{grid-column:2;margin-top:12px;box-shadow:0 0 0 1px var(--linie)}
+.liste{margin-top:22px;display:grid;gap:10px;max-width:70ch}
+.liste li{padding-left:22px;position:relative;color:#d9cfe3}
+.liste li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+code{font-size:.9em;background:var(--samt);padding:2px 6px;overflow-wrap:anywhere}
+.b-fuss{padding:40px 0 70px;border-top:1px solid var(--linie);font-size:.875rem;color:var(--rauch)}
+@media (max-width:640px){.vergleich:not(.mobil){grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<main id="inhalt" class="rahmen">
+
+<header class="b-kopf">
+  <h1>Prüfbericht tiffany-mannheim.de</h1>
+  <p>Geprüft am 1. Dezember 2026 von Y Ventures. Die Startseite wurde im Browser Chrome am Desktop und in der Handy-Simulation aufgerufen und mit Lighthouse 12 gemessen. Daneben steht ein Gestaltungsentwurf, der dieselben Inhalte verwendet.</p>
+  <div class="b-nav">
+    <a class="knopf" href="index.html">Entwurf ansehen</a>
+    <a class="knopf knopf-linie" href="#befunde">Zu den 13 Befunden</a>
+  </div>
+</header>
+
+<section class="b-teil">
+  <h2>Messwerte am Handy</h2>
+  <p>Lighthouse simuliert ein Mittelklasse-Handy im Mobilfunknetz. Die Punkte reichen von 0 bis 100.</p>
+  <div class="tabelle-rahmen">
+  <table class="werte">
+    <thead><tr><th scope="col">Messgröße</th><th scope="col">Heutige Seite</th><th scope="col">Entwurf</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Leistung</th><td>56</td><td id="w-leistung">98</td></tr>
+      <tr><th scope="row">Barrierefreiheit</th><td>83</td><td id="w-a11y">100</td></tr>
+      <tr><th scope="row">Technische Sorgfalt<small>Lighthouse „Best Practices“</small></th><td>96</td><td id="w-bp">100</td></tr>
+      <tr><th scope="row">Größtes Bild sichtbar nach</th><td>15,6 s</td><td id="w-lcp">2,4 s</td></tr>
+      <tr><th scope="row">Erster Inhalt sichtbar nach</th><td>5,6 s</td><td id="w-fcp">1,4 s</td></tr>
+      <tr><th scope="row">Datenmenge beim ersten Aufruf</th><td>11,7 MB</td><td id="w-mb">0,3 MB</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p id="w-hinweis">Die Werte der heutigen Seite stammen von tiffany-mannheim.de, die des Entwurfs von dieser Vorschau. Messwerte schwanken von Lauf zu Lauf um einige Punkte. Den Wert für Suchmaschinen (heute 92) vergleichen wir nicht, weil der Entwurf für Suchmaschinen gesperrt ist.</p>
+</section>
+
+<section class="b-teil">
+  <h2>Der erste Bildschirm</h2>
+  <div class="vergleich">
+    <figure><img src="assets/bericht/vorher-desktop.jpg" alt="Heutige Startseite am Desktop: Clubfoto mit Logo, darüber die Menüleiste" width="1200" height="750" loading="lazy"><figcaption>Heute, Desktop</figcaption></figure>
+    <figure><img src="assets/bericht/nachher-desktop.jpg" alt="Entwurf am Desktop: Logo in einem Lichttunnel aus achteckigen Ringen, darunter Öffnungshinweis und zwei Schaltflächen" width="1200" height="750" loading="lazy"><figcaption>Entwurf, Desktop. Beim Scrollen fährt man durch die Ringe in den Club.</figcaption></figure>
+  </div>
+  <div class="vergleich mobil">
+    <figure><img src="assets/bericht/vorher-mobil.jpg" alt="Heutige Startseite am Handy" width="520" height="1125" loading="lazy"><figcaption>Heute, Handy</figcaption></figure>
+    <figure><img src="assets/bericht/nachher-mobil.jpg" alt="Entwurf am Handy" width="520" height="1125" loading="lazy"><figcaption>Entwurf, Handy</figcaption></figure>
+  </div>
+</section>
+
+<section class="b-teil" id="befunde">
+  <h2>13 Befunde auf der heutigen Seite</h2>
+  <p>Sortiert nach der Wirkung auf Anfragen und Besucher. Zu jedem Punkt steht, wie der Entwurf damit umgeht.</p>
+  <ol class="befunde">
+    <li>
+      <h3>Der Spam-Schutz des Formulars meldet einen Fehler</h3>
+      <p>Beim Laden der Seite steht in der Browser-Konsole: <code>Invalid site key or not loaded in api.js</code>. Die Meldung kommt von Google reCAPTCHA, das das Reservierungsformular schützen soll. Ob Anfragen trotzdem ankommen, haben wir nicht getestet, weil wir keine Testanfrage an den Club schicken wollten. Das sollte mit einer eigenen Testanfrage geprüft werden.</p>
+      <p class="loesung">Entwurf: Formular ohne Google-Dienst. Die Anfrage enthält Abend, Tisch und Personenzahl.</p>
+    </li>
+    <li>
+      <h3>Zwischen Veranstaltungen und Reservierung steht sichtbarer Code</h3>
+      <p>Statt des Instagram-Feeds erscheint der Text <code>[sb_instagram_feed feed_id=“6″ …]</code>. Das zugehörige Plugin ist nicht mehr aktiv oder falsch eingebunden.</p>
+      <img src="assets/bericht/vorher-code-rest.jpg" alt="Ausschnitt der heutigen Seite mit dem sichtbaren Kurzbefehl des Instagram-Plugins" width="1080" height="110" loading="lazy">
+      <p class="loesung">Entwurf: kein Plugin, stattdessen ein Link zu Instagram bei jedem Abend und in der Fußzeile.</p>
+    </li>
+    <li>
+      <h3>Überschriften und Abende sind Bilder statt Text</h3>
+      <p>Die sechs Abschnittsüberschriften und die drei Karten für Donnerstag, Freitag und Samstag sind Bilddateien. 21 von 23 Bildern haben keinen Alternativtext. Suchmaschinen und Vorleseprogramme erfahren deshalb nicht, an welchen Tagen geöffnet ist, welcher Dresscode gilt und dass der Eintritt frei ist. Die einzige Hauptüberschrift der Seite lautet „Reservierungs und Kontaktanfrage:“.</p>
+      <p class="loesung">Entwurf: alles als echter Text mit sauberer Überschriften-Ordnung. Der nächste Abend wird automatisch markiert.</p>
+    </li>
+    <li>
+      <h3>Am Handy dauert es 15,6 Sekunden bis zum großen Bild</h3>
+      <p>Die Startseite lädt 11,7 MB. Allein die Vorschaubilder der Galerien sind PNG-Dateien mit bis zu 1,5 MB je Bild.</p>
+      <p class="loesung">Entwurf: Bilder im WebP-Format in passender Größe, 0,3 MB beim ersten Aufruf.</p>
+    </li>
+    <li>
+      <h3>Verbindungen zu Drittanbietern vor der Cookie-Auswahl</h3>
+      <p>Noch bevor im Cookie-Hinweis etwas angeklickt wurde, baute die Seite Verbindungen auf zu Google Tag Manager, Google Analytics, Facebook (connect.facebook.net), Google reCAPTCHA, Font Awesome und UserWay. Ob das mit der Einwilligung zusammenpasst, sollte ein Anwalt oder Datenschutzbeauftragter beurteilen. Das ist ein technischer Befund, keine Rechtsberatung.</p>
+      <p class="loesung">Entwurf: keine fremden Server, keine Cookies. Schriften und Skripte liegen auf dem eigenen Server.</p>
+    </li>
+    <li>
+      <h3>Der Text ist schwer lesbar</h3>
+      <p>Der Fließtext ist dunkelgrau auf Schwarz mit einem Kontrast von 2,64 zu 1. Der Richtwert der WCAG liegt bei 4,5 zu 1. Auch die Schaltflächen im Cookie-Hinweis liegen mit 3,25 bis 3,45 zu 1 darunter.</p>
+      <p class="loesung">Entwurf: alle Texte über dem Richtwert, Lighthouse meldet keinen Kontrastfehler.</p>
+    </li>
+    <li>
+      <h3>Am Handy lässt sich die Seite nicht vergrößern</h3>
+      <p>Im Seitenkopf steht <code>user-scalable=0</code>. Wer schlecht sieht, kann nicht hineinzoomen.</p>
+      <p class="loesung">Entwurf: Zoom ist erlaubt.</p>
+    </li>
+    <li>
+      <h3>Kein anklickbarer Kontakt auf der Startseite</h3>
+      <p>Telefonnummer und E-Mail-Adresse stehen nur im Impressum. Auf der Startseite gibt es keinen Link zum Anrufen oder Schreiben. Der Menüpunkt „Kontakt“ springt zum Formular.</p>
+      <p class="loesung">Entwurf: Telefon und E-Mail im Kontaktbereich, am Handy bleibt „Tisch anfragen“ am unteren Rand erreichbar.</p>
+    </li>
+    <li>
+      <h3>Der Lageplan ist nur ein Bild</h3>
+      <p>Man sieht Tische und Lounges, kann aber keinen auswählen. Das Formular fragt weder nach dem Abend noch nach der Personenzahl, es bleibt bei einem freien Nachrichtenfeld.</p>
+      <p class="loesung">Entwurf: Lageplan in 3D zum Drehen. Ein Klick auf den Tisch übernimmt ihn in die Anfrage.</p>
+    </li>
+    <li>
+      <h3>Keine Beschreibung für Google, keine Vorschau beim Teilen</h3>
+      <p>Der Seite fehlen die Meta-Beschreibung, die Angaben für die Link-Vorschau in WhatsApp und Instagram sowie strukturierte Daten zu Adresse und Öffnungszeiten.</p>
+      <p class="loesung">Entwurf: Beschreibung, Vorschaubild und strukturierte Daten sind vorbereitet.</p>
+    </li>
+    <li>
+      <h3>Acht Links ohne Namen</h3>
+      <p>Logo, Abend-Karten, Getränkekarte und der Link zu Google Maps haben für Vorleseprogramme keinen Text. Die drei Schaltflächen „Weitere Infos“ sind Teil der Bilder und führen alle zum selben Instagram-Profil.</p>
+      <p class="loesung">Entwurf: jeder Link ist benannt.</p>
+    </li>
+    <li>
+      <h3>Galerien nicht in zeitlicher Reihenfolge</h3>
+      <p>Die Liste läuft vom neuesten zum ältesten Abend, nur die letzten drei Einträge (04.05.2024, 31.05.2024, 26.07.2024) stehen in umgekehrter Reihenfolge. Ein Datum ist abweichend als „31.05.24“ geschrieben.</p>
+      <p class="loesung">Entwurf: nach Jahr gruppiert und absteigend sortiert, einheitliche Schreibweise.</p>
+    </li>
+    <li>
+      <h3>In der Fußzeile steht „© 2027“</h3>
+      <p>Am Prüftag, dem 1. Dezember 2026, zeigte die Seite bereits das Folgejahr.</p>
+      <p class="loesung">Entwurf: das Jahr wird aus dem aktuellen Datum gesetzt.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="b-teil">
+  <h2>Was der Entwurf zusätzlich bringt</h2>
+  <figure class="einzel"><img src="assets/bericht/nachher-plan.jpg" alt="Entwurf: Lageplan des Clubs in 3D neben dem Anfrageformular" width="1200" height="750" loading="lazy"><figcaption>Lageplan in 3D mit Tischwahl und Anfrage</figcaption></figure>
+  <ul class="liste">
+    <li>Einstieg durch einen Lichttunnel in der Achteck-Form der Club-Decke. Er läuft ohne zusätzliche Bibliothek und nur dort, wo das Gerät ihn flüssig darstellt.</li>
+    <li>Anzeige, ob gerade geöffnet ist oder wann der nächste Abend beginnt, berechnet aus den Öffnungszeiten der Seite.</li>
+    <li>Auswahl der nächsten neun Abende direkt im Formular.</li>
+    <li>Wer am Gerät „Bewegung reduzieren“ eingestellt hat, bekommt eine ruhige Fassung ohne Tunnel und Drehungen.</li>
+    <li>Alle Texte der Seite sind unverändert übernommen. Es wurde nichts hinzugedichtet.</li>
+  </ul>
+</section>
+
+<section class="b-teil">
+  <h2>Was im Entwurf noch offen ist</h2>
+  <ul class="liste">
+    <li>„Anfrage senden“ öffnet im Entwurf das E-Mail-Programm. In der fertigen Seite geht die Anfrage direkt an den Club.</li>
+    <li>Die Tischnummern im Lageplan sind frei vergeben. Die echten Nummern und Namen kommen vom Club.</li>
+    <li>Die Galerien verlinken auf die heutige Seite. Fotos von Gästen haben wir bewusst nicht kopiert.</li>
+    <li>Impressum, Datenschutz und AGB verlinken auf die heutigen Seiten. Die Datenschutzerklärung muss zur neuen Technik passen und rechtlich geprüft werden.</li>
+    <li>Geprüft wurde in Chrome am Desktop und in der Handy-Simulation. Ein Test auf echten Handys und in Safari steht aus.</li>
+  </ul>
+</section>
+
+<footer class="b-fuss">
+  <p>Gestaltungsentwurf und Prüfung: Y Ventures UG. Diese Vorschau ist nicht die offizielle Seite des Tiffany Mannheim und für Suchmaschinen gesperrt. Logo, Texte und Fotos gehören der Tiffany Gastronomie Betriebs GmbH und werden hier nur zur Ansicht des Entwurfs gezeigt.</p>
+</footer>
+
+</main>
+</body>
+</html>
