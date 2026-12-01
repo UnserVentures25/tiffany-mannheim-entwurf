@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betriebssystem für den Club – Vorschlag | Y Ventures</title>
+<meta name="description" content="Vorschlag von Y Ventures für das Tiffany Mannheim: Tischbuchung, Gästeliste, Künstlerplanung und WhatsApp-Assistent in einem System. Mit Beispielen zum Ausprobieren.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040d">
+<link rel="icon" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/system.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<p class="entwurf">Vorschlag von Y Ventures. Nichts davon ist beim Tiffany Mannheim im Einsatz. <a href="index.html">Zum Entwurf der Website</a></p>
+
+<header class="kopf" id="kopf">
+  <a class="kopf-logo" href="index.html" aria-label="Tiffany Mannheim, zum Entwurf der Website">
+    <img src="assets/img/logo.webp" alt="" width="512" height="150">
+  </a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen">
+    <span></span><span></span>
+  </button>
+  <nav class="menue" id="menue" aria-label="Hauptmenü">
+    <a href="#abend">Abendansicht</a>
+    <a href="#whatsapp">WhatsApp</a>
+    <a href="#bausteine">Bausteine</a>
+    <a href="#reihenfolge">Reihenfolge</a>
+    <a href="bericht.html">Prüfbericht</a>
+    <a class="knopf knopf-klein" href="index.html">Zur Website</a>
+  </nav>
+</header>
+
+<main id="inhalt">
+
+<section class="s-kopf">
+  <div class="rahmen">
+    <h1>Ein System für die ganze Nacht</h1>
+    <p class="vorspann">Die neue Website ist der sichtbare Teil. Dahinter kann ein System stehen, das Tische, Gästeliste, Künstler und Nachrichten an einem Ort führt. Diese Seite zeigt, was möglich ist. Wie der Club heute intern arbeitet, wissen wir nicht – der Vorschlag ist deshalb ein Baukasten, kein fertiger Plan.</p>
+    <div class="s-kopf-knoepfe">
+      <a class="knopf" href="#abend">Abendansicht ausprobieren</a>
+      <a class="knopf knopf-linie" href="#bausteine">Alle Bausteine</a>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt s-abend" id="abend">
+  <div class="rahmen">
+    <h2>Der Abend auf einem Bildschirm</h2>
+    <p class="vorspann">So könnte die Ansicht für Tür und Team aussehen, am Tablet oder Handy. Alles ist anklickbar.</p>
+
+    <div class="pult fase" id="pult">
+      <div class="pult-kopf">
+        <p class="pult-titel">Samstag, Beispielabend</p>
+        <p class="pult-hinweis">Beispieldaten, frei erfunden</p>
+      </div>
+      <div class="reiter" role="tablist" aria-label="Bereiche der Abendansicht">
+        <button type="button" role="tab" id="r-tische" aria-controls="f-tische" aria-selected="true">Tische</button>
+        <button type="button" role="tab" id="r-liste" aria-controls="f-liste" aria-selected="false" tabindex="-1">Gästeliste</button>
+        <button type="button" role="tab" id="r-kuenstler" aria-controls="f-kuenstler" aria-selected="false" tabindex="-1">Künstler</button>
+      </div>
+
+      <div class="feldflaeche" role="tabpanel" id="f-tische" aria-labelledby="r-tische" tabindex="0">
+        <p class="zaehler" id="z-tische" aria-live="polite"></p>
+        <ul class="tischliste" id="tischliste"></ul>
+        <p class="klein">Ein Klick auf einen Tisch schaltet weiter: frei, angefragt, bestätigt, Gäste sind da.</p>
+      </div>
+
+      <div class="feldflaeche" role="tabpanel" id="f-liste" aria-labelledby="r-liste" tabindex="0" hidden>
+        <p class="zaehler" id="z-liste" aria-live="polite"></p>
+        <ul class="gaeste" id="gaeste"></ul>
+        <p class="klein">An der Tür würde der QR-Code aus der Bestätigung gescannt. Hier genügt ein Klick.</p>
+      </div>
+
+      <div class="feldflaeche" role="tabpanel" id="f-kuenstler" aria-labelledby="r-kuenstler" tabindex="0" hidden>
+        <p class="zaehler" id="z-kuenstler" aria-live="polite"></p>
+        <div class="buchungen" id="buchungen"></div>
+        <p class="klein">Jede Buchung hat dieselben fünf Schritte. Offene Schritte sieht man sofort.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt s-whatsapp" id="whatsapp">
+  <div class="rahmen wa-raster">
+    <div>
+      <h2>Fragen beantwortet der Assistent</h2>
+      <p class="vorspann">Viele Gäste schreiben lieber, als anzurufen. Ein Assistent in WhatsApp beantwortet die immer gleichen Fragen sofort und nimmt Tischanfragen auf. Wird es persönlich, übernimmt das Team im selben Chat.</p>
+      <ul class="punkte">
+        <li>Antwortet auch nachts und während des Betriebs</li>
+        <li>Fragt Abend, Personenzahl und Bereich ab und legt die Anfrage im System an</li>
+        <li>Schickt Bestätigung, Erinnerung und Wegbeschreibung</li>
+        <li>Übergibt an einen Menschen, sobald der Gast es wünscht</li>
+      </ul>
+      <p class="klein">Die Antworten im Beispiel stammen von der heutigen Website des Clubs. Der Ablauf ist ein Muster.</p>
+    </div>
+    <div class="handy" aria-label="Beispiel-Chat">
+      <div class="handy-kopf"><img src="assets/img/icon-180.png" alt="" width="36" height="36"><p>Tiffany Mannheim<span>Beispiel, kein echter Chat</span></p></div>
+      <div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Nachrichtenverlauf"></div>
+      <div class="antworten" id="antworten"></div>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt" id="bausteine">
+  <div class="rahmen">
+    <h2>Bausteine</h2>
+    <p class="vorspann">Jeder Baustein funktioniert für sich. Der Club wählt, was zum Betrieb passt.</p>
+
+    <div class="gruppen">
+      <section class="gruppe">
+        <h3>Für Gäste</h3>
+        <dl>
+          <div><dt>Tisch buchen mit Antwort aufs Handy</dt><dd>Der Lageplan zeigt, was am gewählten Abend frei ist. Die Bestätigung kommt per E-Mail oder WhatsApp.</dd></div>
+          <div><dt>Anzahlung oder Mindestverzehr</dt><dd>Wer fest bucht, zahlt vorab an. Das soll Ausfälle durch Gäste verringern, die nicht erscheinen.</dd></div>
+          <div><dt>Gästeliste und Geburtstage</dt><dd>Anmeldung über einen Link, mit Begleitung. Geburtstagsgäste melden ihre Runde selbst an.</dd></div>
+          <div><dt>Flaschen vorbestellen</dt><dd>Getränke aus der Karte schon bei der Buchung wählen, damit der Tisch vorbereitet ist.</dd></div>
+          <div><dt>Assistent in WhatsApp</dt><dd>Öffnungszeiten, Anfahrt, Einlass, Tischanfrage. Das Team übernimmt bei Bedarf.</dd></div>
+          <div><dt>Erinnerung und Wiedersehen</dt><dd>Erinnerung am Tag der Buchung, später eine Einladung zum nächsten Abend. Nur mit Einwilligung.</dd></div>
+        </dl>
+      </section>
+
+      <section class="gruppe">
+        <h3>An der Tür und im Club</h3>
+        <dl>
+          <div><dt>Einlass mit QR-Code</dt><dd>Die Bestätigung enthält einen Code. An der Tür wird gescannt statt in Listen gesucht.</dd></div>
+          <div><dt>Tischplan für das Team</dt><dd>Wer ist da, welcher Tisch ist noch offen, welcher wird frei. Auf jedem Handy gleich.</dd></div>
+          <div><dt>Warteliste</dt><dd>Sagt jemand ab, rückt die nächste Anfrage nach und wird benachrichtigt.</dd></div>
+          <div><dt>Einlasszähler</dt><dd>Wie viele Gäste im Haus sind, steht auf einen Blick fest.</dd></div>
+        </dl>
+      </section>
+
+      <section class="gruppe">
+        <h3>Künstler und Programm</h3>
+        <dl>
+          <div><dt>Anfragen von DJs und Künstlern</dt><dd>Ein Formular statt verstreuter Nachrichten: Stil, Hörprobe, freie Termine, Gage.</dd></div>
+          <div><dt>Belegungskalender</dt><dd>Welcher Abend ist besetzt, wo fehlt noch jemand.</dd></div>
+          <div><dt>Vertrag, Technik, Gage</dt><dd>Vereinbarung, Technikliste und Abrechnung hängen am Termin und sind auffindbar.</dd></div>
+          <div><dt>Ankündigung einmal eintragen</dt><dd>Ein Termin erscheint auf der Website und als Vorlage für Instagram.</dd></div>
+          <div><dt>Fotos vom Abend</dt><dd>Der Fotograf lädt hoch, die Galerie sortiert sich selbst nach Datum.</dd></div>
+        </dl>
+      </section>
+
+      <section class="gruppe">
+        <h3>Im Büro</h3>
+        <dl>
+          <div><dt>Stammgäste</dt><dd>Wer regelmäßig kommt, welche Lounge, welcher Anlass. Nur mit Einwilligung der Gäste.</dd></div>
+          <div><dt>Auswertung</dt><dd>Auslastung je Abend, gebuchte Tische, Ausfälle.</dd></div>
+          <div><dt>Bewertungen</dt><dd>Nach dem Besuch um eine Bewertung bei Google bitten.</dd></div>
+          <div><dt>Dienstplan</dt><dd>Schichten für Bar, Tür und Garderobe, Zusage per Handy.</dd></div>
+          <div><dt>Fundsachen</dt><dd>Gefundenes wird eingetragen, Gäste fragen per Formular an.</dd></div>
+          <div><dt>Geschlossene Gesellschaften</dt><dd>Anfrage für Firmenfeiern und private Abende, falls der Club vermietet.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt s-reihenfolge" id="reihenfolge">
+  <div class="rahmen">
+    <h2>Reihenfolge</h2>
+    <p class="vorspann">Nicht alles auf einmal. Jede Stufe bringt für sich etwas und baut auf der vorigen auf.</p>
+    <ol class="stufen">
+      <li><h3>Grundlage</h3><p>Die neue Website geht online. Anfragen kommen zuverlässig an, Termine und Galerien lassen sich ohne Programmierer pflegen.</p></li>
+      <li><h3>Buchung</h3><p>Tische mit Verfügbarkeit und Anzahlung, Gästeliste, Einlass mit QR-Code, Abendansicht für das Team.</p></li>
+      <li><h3>Betrieb</h3><p>Künstlerplanung, Assistent in WhatsApp, Stammgäste, Auswertung.</p></li>
+    </ol>
+
+    <h3 class="klaeren-titel">Vorher zu klären</h3>
+    <ul class="punkte klaeren">
+      <li>WhatsApp: Der Assistent läuft über die Business-Plattform von Meta. Dort fallen Gebühren an, und Werbung braucht die Einwilligung der Gäste.</li>
+      <li>Zahlung: Für Anzahlungen braucht der Club ein Konto bei einem Zahlungsanbieter.</li>
+      <li>Datenschutz: Gästedaten, Löschfristen und Einwilligungen sollte ein Anwalt oder Datenschutzbeauftragter prüfen. Diese Seite ist keine Rechtsberatung.</li>
+      <li>Zuständigkeit: Wer im Club pflegt Termine, bestätigt Tische und beantwortet Rückfragen?</li>
+    </ul>
+    <div class="s-kopf-knoepfe">
+      <a class="knopf" href="index.html">Zum Entwurf der Website</a>
+      <a class="knopf knopf-linie" href="bericht.html">Zum Prüfbericht</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss s-fuss">
+  <div class="rahmen">
+    <p>Vorschlag: Y Ventures UG, 1. Dezember 2026. Diese Seite ist nicht die offizielle Seite des Tiffany Mannheim und für Suchmaschinen gesperrt. Alle Namen und Zahlen in den Beispielen sind erfunden. Logo und Texte des Clubs gehören der Betreiberin.</p>
+  </div>
+</footer>
+
+<script src="assets/js/system.js" defer></script>
+</body>
+</html>

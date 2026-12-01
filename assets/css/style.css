@@ -102,13 +102,13 @@ h3{font:600 1.05rem/1.3 var(--sans)}
 .hero-knoepfe{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .hero-weiter{display:none;position:absolute;z-index:2;left:0;right:0;bottom:54px;text-align:center;font-size:.8125rem;color:var(--rauch);letter-spacing:.04em}
 
-/* Hero mit Lichttunnel (nur mit WebGL und Bewegung) */
+/* Hero mit Lichttunnel (nur mit WebGL und Bewegung): das Clubfoto steht von Anfang an, der Tunnel liegt als Licht darüber */
 .oktogon-an .hero{height:210vh}
 .oktogon-an .hero-buehne{position:sticky;top:0}
-.oktogon-an .hero-oktogon{display:block;opacity:calc(1 - var(--p,0) * 1.15)}
-.oktogon-an .hero-foto img{opacity:var(--p,0);transform:scale(calc(1.22 - var(--p,0) * .22));will-change:transform,opacity}
-.oktogon-an .hero-foto::after{opacity:calc(var(--p,0) * .7)}
-.oktogon-an .hero-inhalt::before{opacity:calc(1 - var(--p,0) * .35)}
+.oktogon-an .hero-oktogon{display:block;mix-blend-mode:screen;opacity:calc(1 - var(--p,0) * 1.15);
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,rgba(0,0,0,.12),rgba(0,0,0,.5) 55%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,rgba(0,0,0,.12),rgba(0,0,0,.5) 55%,#000 100%)}
+.oktogon-an .hero-foto img{opacity:calc(.8 + var(--p,0) * .2);transform:scale(calc(1 + var(--p,0) * .14));will-change:transform}
+.oktogon-an .hero-foto::after{opacity:calc(.75 - var(--p,0) * .2)}
 .oktogon-an .hero-weiter{display:block;opacity:calc(1 - var(--p,0) * 4)}
 
 /* Legende */
