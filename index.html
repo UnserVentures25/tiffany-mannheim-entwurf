@@ -227,19 +227,21 @@
 </section>
 
 <section class="abschnitt getraenke" id="getraenke">
-  <div class="rahmen">
-    <div class="getraenke-kopf">
-      <div>
-        <h2>Getränke</h2>
-        <p class="vorspann">Die Getränkekarte des Tiffany zum Blättern.</p>
+  <div class="getraenke-buehne">
+    <div class="rahmen">
+      <div class="getraenke-kopf">
+        <div>
+          <h2>Getränke</h2>
+          <p class="vorspann" id="buch-hinweis">Die Getränkekarte des Tiffany zum Blättern.</p>
+        </div>
+        <div class="buch-leiste">
+          <a class="textlink buch-weiter" href="#galerien">Karte überspringen</a>
+          <button type="button" class="pfeil" id="buch-zurueck" aria-label="Zurückblättern">‹</button>
+          <p class="buch-stand" id="buch-stand" aria-live="polite">15 Seiten</p>
+          <button type="button" class="pfeil" id="buch-vor" aria-label="Weiterblättern">›</button>
+        </div>
       </div>
-      <div class="buch-leiste">
-        <button type="button" class="pfeil" id="buch-zurueck" aria-label="Zurückblättern">‹</button>
-        <p class="buch-stand" id="buch-stand" aria-live="polite">15 Seiten</p>
-        <button type="button" class="pfeil" id="buch-vor" aria-label="Weiterblättern">›</button>
-      </div>
-    </div>
-    <div class="buch" id="buch" role="group" aria-label="Getränkekarte, 15 Seiten">
+      <div class="buch" id="buch" role="group" aria-label="Getränkekarte, 15 Seiten">
       <img src="assets/img/karte/seite-01.webp" alt="Getränkekarte, Seite 1: Titel" data-titel="Titel" width="1000" height="1414" loading="lazy">
       <img src="assets/img/karte/seite-02.webp" alt="Getränkekarte, Seite 2: Champagner" data-titel="Champagner" width="1000" height="1414" loading="lazy">
       <img src="assets/img/karte/seite-03.webp" alt="Getränkekarte, Seite 3: Champagner" data-titel="Champagner" width="1000" height="1414" loading="lazy">
@@ -255,9 +257,11 @@
       <img src="assets/img/karte/seite-13.webp" alt="Getränkekarte, Seite 13: Wein" data-titel="Wein" width="1000" height="1414" loading="lazy">
       <img src="assets/img/karte/seite-14.webp" alt="Getränkekarte, Seite 14: Alkoholfreies" data-titel="Alkoholfreies" width="1000" height="1414" loading="lazy">
       <img src="assets/img/karte/seite-15.webp" alt="Getränkekarte, Seite 15: Zusatzstoffe" data-titel="Zusatzstoffe" width="1000" height="1414" loading="lazy">
+      </div>
+      <ul class="buch-sprung" id="buch-sprung" aria-label="Zu einer Seite springen">
+        <li class="buch-pdf"><a class="textlink" href="https://tiffany-mannheim.de/wp-content/uploads/2024/09/Menu_Getraenke.pdf" target="_blank" rel="noopener">Als PDF öffnen (5,8 MB)</a></li>
+      </ul>
     </div>
-    <ul class="buch-sprung" id="buch-sprung" aria-label="Zu einer Seite springen"></ul>
-    <p class="buch-fuss"><a class="textlink" href="https://tiffany-mannheim.de/wp-content/uploads/2024/09/Menu_Getraenke.pdf" target="_blank" rel="noopener">Getränkekarte als PDF öffnen (5,8 MB)</a></p>
   </div>
 </section>
 

@@ -184,50 +184,76 @@
     formStatus.textContent = 'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte dort absenden.';
   });
 
-  /* Getränkekarte als Buch: am Desktop zwei Seiten je Blatt, am Handy eine */
+  /* Getränkekarte als Buch: am Desktop zwei Seiten je Blatt, am Handy eine.
+     Mit Bewegung blättert das Scrollen (Abschnitt bleibt stehen), sonst Klick, Tasten und Wischen. */
   var buch = $('#buch');
   if (buch) {
-    var seiten = $$('img', buch), schmal = window.matchMedia('(max-width: 700px)');
-    var innen = document.createElement('div'), blaetter = [], stelle = 0, je = 2, uhr = 0;
+    var seiten = $$('img', buch), schmal = window.matchMedia('(max-width: 700px)'), sektion = $('#getraenke');
+    var innen = document.createElement('div'), blaetter = [], stelle = 0, je = 2, rollt = !ruhig, schritt = 0, ruhe = 0, buchLaeuft = false;
     var stand = $('#buch-stand'), bZurueck = $('#buch-zurueck'), bVor = $('#buch-vor'), sprung = $('#buch-sprung');
     innen.className = 'buch-innen';
     buch.textContent = '';
     buch.append(innen);
     buch.classList.add('ist-buch');
     buch.tabIndex = 0;
+    if (rollt) {
+      sektion.classList.add('rollt');
+      $('#buch-hinweis').textContent = 'Scrollen blättert durch die Karte.';
+    }
 
     var sichtbareSeiten = function () {
       if (je === 1) return [stelle];
       return stelle === 0 ? [0] : [stelle * 2 - 1, stelle * 2].filter(function (i) { return i < seiten.length; });
     };
-    var blaettere = function (neu, sofort) {
-      neu = Math.max(0, Math.min(blaetter.length - 1, neu));
+    /* f = Blätterstand, darf zwischen zwei Seiten liegen */
+    var zeige = function (f) {
       var n = blaetter.length;
       blaetter.forEach(function (b, i) {
-        var um = i < neu, wechselt = um !== b.classList.contains('um');
-        b.style.transitionDuration = sofort ? '0s' : '';
-        b.style.transitionDelay = wechselt && !sofort ? Math.abs(i - (neu > stelle ? stelle : stelle - 1)) * 70 + 'ms' : '0s';
-        b.classList.toggle('um', um);
-        b.style.zIndex = (wechselt ? n : 0) + (um ? i + 1 : n - i);
+        var w = Math.max(0, Math.min(1, f - i));
+        b.style.setProperty('--w', w.toFixed(4));
+        b.style.zIndex = w > 0 && w < 1 ? n + 1 : (w ? i + 1 : n - i);
       });
+      innen.style.setProperty('--x', je === 2 ? (Math.min(1, f) - 1) * 25 + '%' : '0%');
+      var neu = Math.round(f);
+      if (neu === stelle && stand.dataset.je === String(je)) return;
       stelle = neu;
-      clearTimeout(uhr);
-      uhr = setTimeout(function () {
-        blaetter.forEach(function (b, i) { b.style.zIndex = i < stelle ? i + 1 : n - i; });
-      }, sofort ? 0 : 1100 + n * 70);
-      buch.classList.toggle('zu', je === 2 && stelle === 0);
+      stand.dataset.je = je;
       var da = sichtbareSeiten(), namen = [];
       seiten.forEach(function (s, i) { s.setAttribute('aria-hidden', String(da.indexOf(i) < 0)); });
       da.forEach(function (i) { var t = seiten[i].dataset.titel; if (namen.indexOf(t) < 0) namen.push(t); });
       stand.textContent = (da.length > 1 ? 'Seite ' + (da[0] + 1) + ' und ' + (da[1] + 1) : 'Seite ' + (da[0] + 1)) + ' von ' + seiten.length;
       buch.setAttribute('aria-label', 'Getränkekarte, ' + stand.textContent + ': ' + namen.join(', '));
       bZurueck.disabled = stelle === 0;
-      bVor.disabled = stelle === blaetter.length - 1;
-      $$('button', sprung).forEach(function (k) { k.setAttribute('aria-current', String(da.indexOf(+k.dataset.seite) >= 0)); });
+      bVor.disabled = stelle === n - 1;
+      $$('button', sprung).forEach(function (k) {
+        var an = da.indexOf(+k.dataset.seite) >= 0 || (da.length > 0 && seiten[da[da.length - 1]].dataset.titel === k.textContent);
+        k.setAttribute('aria-current', String(an));
+        if (an && rollt) sprung.scrollTo({ left: k.offsetLeft - sprung.clientWidth / 2 + k.offsetWidth / 2, behavior: 'smooth' });
+      });
     };
-    var zuSeite = function (i, sofort) { blaettere(je === 1 ? i : Math.ceil(i / 2), sofort); };
+    var oben = function () { return sektion.getBoundingClientRect().top + window.scrollY; };
+    var ausScroll = function () {
+      buchLaeuft = false;
+      var f = Math.max(0, Math.min(blaetter.length - 1, (window.scrollY - oben()) / schritt));
+      buch.classList.remove('ruht');
+      zeige(f);
+      clearTimeout(ruhe);
+      /* bleibt eine Seite halb stehen, legt sie sich hin */
+      ruhe = setTimeout(function () { buch.classList.add('ruht'); zeige(Math.round(f)); }, 160);
+    };
+    var blaettere = function (neu) {
+      neu = Math.max(0, Math.min(blaetter.length - 1, neu));
+      if (rollt) window.scrollTo({ top: oben() + neu * schritt + 1, behavior: 'smooth' });
+      else zeige(neu);
+    };
+    var zuSeite = function (i) { blaettere(je === 1 ? i : Math.ceil(i / 2)); };
+    var messe = function () {
+      if (!rollt) return;
+      schritt = window.innerHeight * (je === 1 ? 0.24 : 0.42);
+      sektion.style.height = Math.round(window.innerHeight + (blaetter.length - 1) * schritt) + 'px';
+      ausScroll();
+    };
     var baue = function () {
-      var erste = sichtbareSeiten()[0];
       je = schmal.matches ? 1 : 2;
       innen.textContent = '';
       blaetter = [];
@@ -246,8 +272,7 @@
         innen.append(blatt);
         blaetter.push(blatt);
       }
-      stelle = 0;
-      zuSeite(erste, true);
+      if (rollt) messe(); else zeige(0);
     };
 
     seiten.forEach(function (s, i) {
@@ -262,18 +287,23 @@
     });
     baue();
     schmal.addEventListener('change', baue);
+    if (rollt) {
+      window.addEventListener('scroll', function () { if (!buchLaeuft) { buchLaeuft = true; requestAnimationFrame(ausScroll); } }, { passive: true });
+      window.addEventListener('resize', messe);
+    }
     bZurueck.addEventListener('click', function () { blaettere(stelle - 1); });
     bVor.addEventListener('click', function () { blaettere(stelle + 1); });
     buch.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); blaettere(stelle + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); blaettere(stelle - 1); }
     });
-    var startX = null;
-    buch.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    var startX = null, startY = 0;
+    buch.addEventListener('pointerdown', function (e) { startX = e.clientX; startY = e.clientY; });
     buch.addEventListener('pointerup', function (e) {
       if (startX === null) return;
-      var dx = e.clientX - startX, r = buch.getBoundingClientRect();
+      var dx = e.clientX - startX, dy = e.clientY - startY, r = buch.getBoundingClientRect();
       startX = null;
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) return;
       if (Math.abs(dx) > 40) blaettere(stelle + (dx < 0 ? 1 : -1));
       else blaettere(stelle + (e.clientX > r.left + r.width * (je === 1 ? 0.35 : 0.5) ? 1 : -1));
     });

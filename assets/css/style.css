@@ -194,29 +194,59 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .getraenke-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .buch-leiste{display:flex;align-items:center;gap:14px}
 .buch-stand{min-width:16ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold-hell);font-weight:500}
+.buch-weiter{display:none;margin-right:12px;white-space:nowrap}
 .pfeil:disabled{opacity:.35;cursor:default}
 .buch{margin-top:clamp(30px,4vw,56px)}
 .buch:not(.ist-buch){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.buch.ist-buch{position:relative;width:min(100%,1040px);margin-inline:auto;aspect-ratio:2000/1414;perspective:2600px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.buch.ist-buch{--bb:min(100%,1040px);position:relative;width:var(--bb);margin-inline:auto;aspect-ratio:2000/1414;perspective:2600px;perspective-origin:50% 30%;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .buch.ist-buch:focus-visible{outline-offset:10px}
-.buch-innen{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--aus)}
-.buch.zu .buch-innen{transform:translateX(-25%)}
-.blatt{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
-.blatt.um{transform:rotateY(-180deg)}
-.seite{position:absolute;inset:0;overflow:hidden;background:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(187,149,85,.34)}
+/* Lichtschein hinter dem Buch und Schatten darunter */
+.buch.ist-buch::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(109,59,255,.3),rgba(187,149,85,.1) 55%,transparent);pointer-events:none}
+.buch.ist-buch::after{content:"";position:absolute;left:4%;right:4%;bottom:-7%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);pointer-events:none}
+.buch-innen{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform:translateX(var(--x,0%));transition:transform .2s linear}
+.blatt{--w:0;position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(calc(var(--w) * -180deg));transition:transform .2s linear}
+.buch.ruht .blatt,.buch.ruht .buch-innen{transition:transform .55s var(--aus)}
+.seite{position:absolute;inset:0;overflow:hidden;background:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:3px 3px 0 -1px #2b2010,6px 6px 0 -2px #1a130a,9px 9px 0 -3px #0e0a05}
 .seite img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.seite::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(255,255,255,.07),transparent 9%,transparent 92%,rgba(187,149,85,.12))}
-.seite.hinten{transform:rotateY(180deg)}
-.seite.hinten::after{background:linear-gradient(to left,rgba(255,255,255,.07),transparent 9%,transparent 92%,rgba(187,149,85,.12))}
-.buch-sprung{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
-.buch-sprung button{min-height:44px;padding:0 12px;background:none;border:0;border-bottom:1px solid transparent;color:var(--rauch);font-size:.9375rem;cursor:pointer;transition:color .2s,border-color .2s}
+/* Falz am Buchrücken und Schatten auf der Seite, die gerade umschlägt */
+.seite::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(228,189,132,.6),inset 0 0 0 7px #000,inset 0 0 0 8px rgba(187,149,85,.32);background:linear-gradient(to right,rgba(0,0,0,.75),rgba(255,255,255,.07) 3%,transparent 12%,transparent 90%,rgba(228,189,132,.14))}
+.seite::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:calc((1 - max(2 * var(--w) - 1,1 - 2 * var(--w))) * .6);pointer-events:none}
+.seite.hinten{transform:rotateY(180deg);box-shadow:-3px 3px 0 -1px #2b2010,-6px 6px 0 -2px #1a130a,-9px 9px 0 -3px #0e0a05}
+.seite.hinten::after{background:linear-gradient(to left,rgba(0,0,0,.75),rgba(255,255,255,.07) 3%,transparent 12%,transparent 90%,rgba(228,189,132,.14))}
+.buch-sprung{position:relative;z-index:2;margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
+.buch-sprung button{min-height:44px;padding:0 12px;background:none;border:0;border-bottom:1px solid transparent;color:var(--rauch);font-size:.9375rem;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}
 .buch-sprung button:hover{color:var(--creme)}
 .buch-sprung button[aria-current="true"]{color:var(--gold-hell);border-bottom-color:var(--gold-hell)}
-.buch-fuss{margin-top:14px;text-align:center}
+.buch-pdf{order:99;margin-left:14px;white-space:nowrap;font-size:.9375rem}
+
+/* Scrollen blättert: der Abschnitt bleibt stehen, bis die Karte durch ist (Höhe setzt site.js) */
+.getraenke.rollt{padding-block:0}
+.rollt .getraenke-buehne{position:sticky;top:0;height:100svh;min-height:520px;padding-top:var(--kopf);display:flex;flex-direction:column;justify-content:center;overflow:clip}
+.rollt .getraenke-kopf{align-items:center}
+.rollt h2{font-size:clamp(2rem,4vw,3.2rem)}
+.rollt .vorspann{margin-top:4px;font-size:1rem;max-width:none}
+.rollt .buch-weiter{display:inline-block}
+.rollt .buch{margin-top:18px}
+.rollt .buch.ist-buch{--bb:min(100%,1040px,(100svh - var(--kopf) - 228px) * 1.4144)}
+.rollt .buch-sprung{margin-top:30px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:fit-content;max-width:100%;margin-inline:auto}
+.rollt .buch-sprung::-webkit-scrollbar{display:none}
+.rollt .buch-sprung li{flex:none}
+
 @media (max-width:700px){
-  .buch.ist-buch{width:min(100%,460px);aspect-ratio:1000/1414}
+  .buch.ist-buch{--bb:min(100%,460px);aspect-ratio:1000/1414}
   .blatt{left:0;width:100%}
   .buch-leiste{width:100%;justify-content:space-between}
+  .buch-stand{min-width:0}
+  .rollt .getraenke-buehne{padding-bottom:74px}
+  .rollt .vorspann{display:none}
+  .rollt .getraenke-kopf{gap:6px 20px}
+  .rollt .buch-leiste{flex-wrap:wrap}
+  .rollt .getraenke-kopf{position:relative}
+  .rollt .buch-weiter{position:absolute;top:0;right:0;margin:0}
+  .rollt .buch.ist-buch{--bb:min(100%,460px,(100svh - var(--kopf) - 290px) * .7072)}
+  .rollt .buch{margin-top:14px}
+  .rollt .buch-sprung{margin-top:22px}
 }
 
 /* Galerien */
