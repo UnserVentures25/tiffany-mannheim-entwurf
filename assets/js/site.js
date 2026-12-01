@@ -184,18 +184,108 @@
     formStatus.textContent = 'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte dort absenden.';
   });
 
-  /* Getränkekarte folgt dem Zeiger */
-  var karte = $('#karte3d');
-  if (!ruhig && window.matchMedia('(hover: hover)').matches) {
-    var blatt = $('.karte3d-blatt', karte);
-    karte.addEventListener('pointermove', function (e) {
-      var r = karte.getBoundingClientRect();
-      blatt.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 34 + 'deg');
-      blatt.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 22 + 'deg');
+  /* Getränkekarte als Buch: am Desktop zwei Seiten je Blatt, am Handy eine */
+  var buch = $('#buch');
+  if (buch) {
+    var seiten = $$('img', buch), schmal = window.matchMedia('(max-width: 700px)');
+    var innen = document.createElement('div'), blaetter = [], stelle = 0, je = 2, uhr = 0;
+    var stand = $('#buch-stand'), bZurueck = $('#buch-zurueck'), bVor = $('#buch-vor'), sprung = $('#buch-sprung');
+    innen.className = 'buch-innen';
+    buch.textContent = '';
+    buch.append(innen);
+    buch.classList.add('ist-buch');
+    buch.tabIndex = 0;
+
+    var sichtbareSeiten = function () {
+      if (je === 1) return [stelle];
+      return stelle === 0 ? [0] : [stelle * 2 - 1, stelle * 2].filter(function (i) { return i < seiten.length; });
+    };
+    var blaettere = function (neu, sofort) {
+      neu = Math.max(0, Math.min(blaetter.length - 1, neu));
+      var n = blaetter.length;
+      blaetter.forEach(function (b, i) {
+        var um = i < neu, wechselt = um !== b.classList.contains('um');
+        b.style.transitionDuration = sofort ? '0s' : '';
+        b.style.transitionDelay = wechselt && !sofort ? Math.abs(i - (neu > stelle ? stelle : stelle - 1)) * 70 + 'ms' : '0s';
+        b.classList.toggle('um', um);
+        b.style.zIndex = (wechselt ? n : 0) + (um ? i + 1 : n - i);
+      });
+      stelle = neu;
+      clearTimeout(uhr);
+      uhr = setTimeout(function () {
+        blaetter.forEach(function (b, i) { b.style.zIndex = i < stelle ? i + 1 : n - i; });
+      }, sofort ? 0 : 1100 + n * 70);
+      buch.classList.toggle('zu', je === 2 && stelle === 0);
+      var da = sichtbareSeiten(), namen = [];
+      seiten.forEach(function (s, i) { s.setAttribute('aria-hidden', String(da.indexOf(i) < 0)); });
+      da.forEach(function (i) { var t = seiten[i].dataset.titel; if (namen.indexOf(t) < 0) namen.push(t); });
+      stand.textContent = (da.length > 1 ? 'Seite ' + (da[0] + 1) + ' und ' + (da[1] + 1) : 'Seite ' + (da[0] + 1)) + ' von ' + seiten.length;
+      buch.setAttribute('aria-label', 'Getränkekarte, ' + stand.textContent + ': ' + namen.join(', '));
+      bZurueck.disabled = stelle === 0;
+      bVor.disabled = stelle === blaetter.length - 1;
+      $$('button', sprung).forEach(function (k) { k.setAttribute('aria-current', String(da.indexOf(+k.dataset.seite) >= 0)); });
+    };
+    var zuSeite = function (i, sofort) { blaettere(je === 1 ? i : Math.ceil(i / 2), sofort); };
+    var baue = function () {
+      var erste = sichtbareSeiten()[0];
+      je = schmal.matches ? 1 : 2;
+      innen.textContent = '';
+      blaetter = [];
+      for (var i = 0; i < seiten.length; i += je) {
+        var blatt = document.createElement('div'), vorn = document.createElement('div');
+        blatt.className = 'blatt';
+        vorn.className = 'seite vorn';
+        vorn.append(seiten[i]);
+        blatt.append(vorn);
+        if (je === 2 && seiten[i + 1]) {
+          var hinten = document.createElement('div');
+          hinten.className = 'seite hinten';
+          hinten.append(seiten[i + 1]);
+          blatt.append(hinten);
+        }
+        innen.append(blatt);
+        blaetter.push(blatt);
+      }
+      stelle = 0;
+      zuSeite(erste, true);
+    };
+
+    seiten.forEach(function (s, i) {
+      if (i && seiten[i - 1].dataset.titel === s.dataset.titel) return;
+      var li = document.createElement('li'), k = document.createElement('button');
+      k.type = 'button';
+      k.textContent = s.dataset.titel;
+      k.dataset.seite = i;
+      k.addEventListener('click', function () { zuSeite(i); });
+      li.append(k);
+      sprung.append(li);
     });
-    karte.addEventListener('pointerleave', function () {
-      blatt.style.removeProperty('--ry'); blatt.style.removeProperty('--rx');
+    baue();
+    schmal.addEventListener('change', baue);
+    bZurueck.addEventListener('click', function () { blaettere(stelle - 1); });
+    bVor.addEventListener('click', function () { blaettere(stelle + 1); });
+    buch.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); blaettere(stelle + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); blaettere(stelle - 1); }
     });
+    var startX = null;
+    buch.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    buch.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX, r = buch.getBoundingClientRect();
+      startX = null;
+      if (Math.abs(dx) > 40) blaettere(stelle + (dx < 0 ? 1 : -1));
+      else blaettere(stelle + (e.clientX > r.left + r.width * (je === 1 ? 0.35 : 0.5) ? 1 : -1));
+    });
+    buch.addEventListener('pointercancel', function () { startX = null; });
+    /* Seitenbilder erst laden, wenn das Buch näher kommt */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return;
+        seiten.forEach(function (s) { s.loading = 'eager'; });
+        o.disconnect();
+      }, { rootMargin: '900px' }).observe(buch);
+    } else seiten.forEach(function (s) { s.loading = 'eager'; });
   }
 
   /* Bilderband */

@@ -190,16 +190,34 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 @media (max-width:700px){.plan.ist-3d .plan-boden{transform:rotateX(54deg) rotateZ(var(--rz)) scale(.8)}}
 @media (max-width:480px){.feld-paar{grid-template-columns:1fr;gap:0}}
 
-/* Getränke */
-.getraenke-raster{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.getraenke .knopf{margin-top:30px}
-.karte3d{display:block;perspective:1100px;justify-self:center;width:min(100%,300px)}
-.karte3d-blatt{display:block;transform:rotateY(var(--ry,-18deg)) rotateX(var(--rx,6deg));transform-style:preserve-3d;transition:transform .5s var(--aus);box-shadow:-18px 26px 50px rgba(0,0,0,.7),inset 0 0 0 1px var(--gold);background:#000}
-.karte3d:focus-visible{outline-offset:12px}
-.getraenke-bild{--f:22px}
-.getraenke-bild img{width:100%;aspect-ratio:4/5;object-fit:cover}
-@media (max-width:900px){.getraenke-raster{grid-template-columns:1fr 1fr}.getraenke-raster>div{grid-column:1/-1}}
-@media (max-width:560px){.getraenke-bild{display:none}.getraenke-raster{grid-template-columns:1fr}}
+/* Getränke: Karte als Buch */
+.getraenke-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.buch-leiste{display:flex;align-items:center;gap:14px}
+.buch-stand{min-width:16ch;text-align:center;font-variant-numeric:tabular-nums;color:var(--gold-hell);font-weight:500}
+.pfeil:disabled{opacity:.35;cursor:default}
+.buch{margin-top:clamp(30px,4vw,56px)}
+.buch:not(.ist-buch){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.buch.ist-buch{position:relative;width:min(100%,1040px);margin-inline:auto;aspect-ratio:2000/1414;perspective:2600px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.buch.ist-buch:focus-visible{outline-offset:10px}
+.buch-innen{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--aus)}
+.buch.zu .buch-innen{transform:translateX(-25%)}
+.blatt{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+.blatt.um{transform:rotateY(-180deg)}
+.seite{position:absolute;inset:0;overflow:hidden;background:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(187,149,85,.34)}
+.seite img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.seite::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(255,255,255,.07),transparent 9%,transparent 92%,rgba(187,149,85,.12))}
+.seite.hinten{transform:rotateY(180deg)}
+.seite.hinten::after{background:linear-gradient(to left,rgba(255,255,255,.07),transparent 9%,transparent 92%,rgba(187,149,85,.12))}
+.buch-sprung{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
+.buch-sprung button{min-height:44px;padding:0 12px;background:none;border:0;border-bottom:1px solid transparent;color:var(--rauch);font-size:.9375rem;cursor:pointer;transition:color .2s,border-color .2s}
+.buch-sprung button:hover{color:var(--creme)}
+.buch-sprung button[aria-current="true"]{color:var(--gold-hell);border-bottom-color:var(--gold-hell)}
+.buch-fuss{margin-top:14px;text-align:center}
+@media (max-width:700px){
+  .buch.ist-buch{width:min(100%,460px);aspect-ratio:1000/1414}
+  .blatt{left:0;width:100%}
+  .buch-leiste{width:100%;justify-content:space-between}
+}
 
 /* Galerien */
 .jahre{margin-top:clamp(36px,5vw,70px);display:grid;gap:clamp(28px,4vw,56px)}

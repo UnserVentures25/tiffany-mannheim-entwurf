@@ -227,18 +227,37 @@
 </section>
 
 <section class="abschnitt getraenke" id="getraenke">
-  <div class="rahmen getraenke-raster">
-    <div>
-      <h2>Getränke</h2>
-      <p class="vorspann">Die Getränkekarte des Tiffany als PDF.</p>
-      <a class="knopf knopf-linie" href="https://tiffany-mannheim.de/wp-content/uploads/2024/09/Menu_Getraenke.pdf" target="_blank" rel="noopener">Getränkekarte öffnen (PDF, 5,8 MB)</a>
+  <div class="rahmen">
+    <div class="getraenke-kopf">
+      <div>
+        <h2>Getränke</h2>
+        <p class="vorspann">Die Getränkekarte des Tiffany zum Blättern.</p>
+      </div>
+      <div class="buch-leiste">
+        <button type="button" class="pfeil" id="buch-zurueck" aria-label="Zurückblättern">‹</button>
+        <p class="buch-stand" id="buch-stand" aria-live="polite">15 Seiten</p>
+        <button type="button" class="pfeil" id="buch-vor" aria-label="Weiterblättern">›</button>
+      </div>
     </div>
-    <a class="karte3d" id="karte3d" href="https://tiffany-mannheim.de/wp-content/uploads/2024/09/Menu_Getraenke.pdf" target="_blank" rel="noopener" aria-label="Getränkekarte als PDF öffnen">
-      <span class="karte3d-blatt"><img src="assets/img/getraenkekarte.webp" alt="" width="900" height="1273" loading="lazy"></span>
-    </a>
-    <figure class="getraenke-bild fase">
-      <img src="assets/img/club-flaschen-960.webp" srcset="assets/img/club-flaschen-960.webp 960w, assets/img/club-flaschen-1920.webp 1600w" sizes="(max-width: 900px) 100vw, 34vw" alt="Beleuchtetes Flaschenregal hinter der Bar" width="960" height="641" loading="lazy">
-    </figure>
+    <div class="buch" id="buch" role="group" aria-label="Getränkekarte, 15 Seiten">
+      <img src="assets/img/karte/seite-01.webp" alt="Getränkekarte, Seite 1: Titel" data-titel="Titel" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-02.webp" alt="Getränkekarte, Seite 2: Champagner" data-titel="Champagner" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-03.webp" alt="Getränkekarte, Seite 3: Champagner" data-titel="Champagner" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-04.webp" alt="Getränkekarte, Seite 4: Champagner Rosé" data-titel="Champagner Rosé" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-05.webp" alt="Getränkekarte, Seite 5: Sekt und Prosecco" data-titel="Sekt und Prosecco" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-06.webp" alt="Getränkekarte, Seite 6: Vodka" data-titel="Vodka" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-07.webp" alt="Getränkekarte, Seite 7: Rum" data-titel="Rum" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-08.webp" alt="Getränkekarte, Seite 8: Gin" data-titel="Gin" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-09.webp" alt="Getränkekarte, Seite 9: Whiskey und Cognac" data-titel="Whiskey und Cognac" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-10.webp" alt="Getränkekarte, Seite 10: Tequila" data-titel="Tequila" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-11.webp" alt="Getränkekarte, Seite 11: Longdrinks und Shots" data-titel="Longdrinks und Shots" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-12.webp" alt="Getränkekarte, Seite 12: Bier" data-titel="Bier" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-13.webp" alt="Getränkekarte, Seite 13: Wein" data-titel="Wein" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-14.webp" alt="Getränkekarte, Seite 14: Alkoholfreies" data-titel="Alkoholfreies" width="1000" height="1414" loading="lazy">
+      <img src="assets/img/karte/seite-15.webp" alt="Getränkekarte, Seite 15: Zusatzstoffe" data-titel="Zusatzstoffe" width="1000" height="1414" loading="lazy">
+    </div>
+    <ul class="buch-sprung" id="buch-sprung" aria-label="Zu einer Seite springen"></ul>
+    <p class="buch-fuss"><a class="textlink" href="https://tiffany-mannheim.de/wp-content/uploads/2024/09/Menu_Getraenke.pdf" target="_blank" rel="noopener">Getränkekarte als PDF öffnen (5,8 MB)</a></p>
   </div>
 </section>
 
